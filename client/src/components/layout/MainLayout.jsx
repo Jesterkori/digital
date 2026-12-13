@@ -5,9 +5,11 @@ import ChatAssistant from '../common/ChatAssistant'
 import MobileBottomNav from '../ui/MobileBottomNav'
 import CTASection from '../home/CTASection'
 import DelegationBanner from '../admin-access/DelegationBanner'
+import { usePageMeta } from '../../utils/seo'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
+  usePageMeta(pathname)
   const hideCTA = pathname.startsWith('/auth')
 
   return (

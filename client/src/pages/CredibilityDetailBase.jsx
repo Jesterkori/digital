@@ -47,15 +47,23 @@ const RISK_COLOR = {
 function StarRating({ stars, onRate = null, size = "text-xl" }) {
   return (
     <div className="flex gap-1">
-      {[1, 2, 3, 4, 5].map(i => (
-        <span key={i}
-          onClick={() => onRate && onRate(i)}
-          className={`${size} ${onRate ? 'cursor-pointer hover:scale-110 transition-transform' : ''} ${
-            i <= stars
-              ? 'text-yellow-400'
-              : 'text-gray-200'
-          }`}>★</span>
-      ))}
+      {[1, 2, 3, 4, 5].map(i => {
+        const colour = i <= stars ? 'text-yellow-400' : 'text-gray-200'
+        // Clickable stars are real buttons (keyboard + screen reader friendly);
+        // read-only stars stay plain text.
+        if (!onRate) {
+          return <span key={i} className={`${size} ${colour}`}>★</span>
+        }
+        return (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onRate(i)}
+            aria-label={i === 1 ? 'Rate 1 star' : `Rate ${i} stars`}
+            className={`${size} ${colour} cursor-pointer hover:scale-110 transition-transform bg-transparent border-0 p-0 leading-none`}
+          >★</button>
+        )
+      })}
     </div>
   )
 }

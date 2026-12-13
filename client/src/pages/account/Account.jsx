@@ -8,6 +8,7 @@ import EditPOModal from '../../components/po/EditPOModal'
 import GrantAdminAccess from '../../components/admin-access/GrantAdminAccess'
 import OrganisationSettings from '../../components/organization/OrganisationSettings'
 import { isDelegated } from '../../utils/delegation'
+import { resizeImageToDataUrl } from '../../utils/image'
 
 export default function Account() {
   const { user, logout, loadUser } = useAuth()
@@ -83,8 +84,10 @@ export default function Account() {
   const loadProfile = async () => {
     try {
       const response = await api.get('/account/profile')
-      if (response.ok && response.data?.data) {
-        setProfile(response.data.data)
+      // apiRequest already unwraps the backend's { data: ... } envelope
+      const profileData = response.data?.data || response.data
+      if (response.ok && profileData && typeof profileData === 'object') {
+        setProfile(profileData)
       }
     } catch (err) {
       console.error('Error loading profile:', err)
@@ -227,38 +230,28 @@ export default function Account() {
 
     setPhotoUploading(true)
     try {
-      // TODO: Upload to Google Drive and get actual URL
-      // For now, create a data URL for preview
-      const reader = new FileReader()
-      reader.onload = async (event) => {
-        const imageDataUrl = event.target?.result
-        // Upload to Google Drive and get URL (simulated for now)
-        const driveUrl = `https://drive.google.com/file/d/photo-${Date.now()}/view`
-        
-        const response = await api.post('/account/profile-photo', {
-          file_type: 'profile_photo',
-          drive_url: driveUrl,
-        })
-        
-        if (response.ok) {
-          await loadProfile()
-          // Trigger event to refresh header
-          window.dispatchEvent(new Event('profileUpdated'))
-          setPhoneStatus('Profile photo updated successfully')
-          setTimeout(() => setPhoneStatus(''), 3000)
-        } else {
-          setPhoneStatus('Failed to upload photo: ' + (response.error || 'Unknown error'))
-        }
-        setPhotoUploading(false)
+      // Send a small resized copy of the image itself; it's stored with the
+      // account, so it survives server redeploys.
+      const imageDataUrl = await resizeImageToDataUrl(file, { maxSize: 256, type: 'image/jpeg' })
+      const response = await api.post('/account/profile-photo', {
+        file_type: 'profile_photo',
+        drive_url: imageDataUrl,
+      })
+
+      if (response.ok) {
+        await loadProfile()
+        // Trigger event to refresh header
+        window.dispatchEvent(new Event('profileUpdated'))
+        setPhoneStatus('Profile photo updated successfully')
+        setTimeout(() => setPhoneStatus(''), 3000)
+      } else {
+        setPhoneStatus('Failed to upload photo: ' + (response.error || 'Unknown error'))
       }
-      reader.onerror = () => {
-        setPhoneStatus('Failed to read image file')
-        setPhotoUploading(false)
-      }
-      reader.readAsDataURL(file)
     } catch (err) {
       setPhoneStatus('Failed to upload photo: ' + err.message)
+    } finally {
       setPhotoUploading(false)
+      e.target.value = ''
     }
   }
 
@@ -280,38 +273,28 @@ export default function Account() {
 
     setLogoUploading(true)
     try {
-      // TODO: Upload to Google Drive and get actual URL
-      // For now, create a data URL for preview
-      const reader = new FileReader()
-      reader.onload = async (event) => {
-        const imageDataUrl = event.target?.result
-        // Upload to Google Drive and get URL (simulated for now)
-        const driveUrl = `https://drive.google.com/file/d/logo-${Date.now()}/view`
-        
-        const response = await api.post('/account/company-logo', {
-          file_type: 'company_logo',
-          drive_url: driveUrl,
-        })
-        
-        if (response.ok) {
-          await loadProfile()
-          // Trigger event to refresh header
-          window.dispatchEvent(new Event('profileUpdated'))
-          setPhoneStatus('Company logo updated successfully')
-          setTimeout(() => setPhoneStatus(''), 3000)
-        } else {
-          setPhoneStatus('Failed to upload logo: ' + (response.error || 'Unknown error'))
-        }
-        setLogoUploading(false)
+      // Send a small resized copy of the image itself; it's stored with the
+      // account, so it survives server redeploys.
+      const imageDataUrl = await resizeImageToDataUrl(file, { maxSize: 256, type: 'image/png' })
+      const response = await api.post('/account/company-logo', {
+        file_type: 'company_logo',
+        drive_url: imageDataUrl,
+      })
+
+      if (response.ok) {
+        await loadProfile()
+        // Trigger event to refresh header
+        window.dispatchEvent(new Event('profileUpdated'))
+        setPhoneStatus('Company logo updated successfully')
+        setTimeout(() => setPhoneStatus(''), 3000)
+      } else {
+        setPhoneStatus('Failed to upload logo: ' + (response.error || 'Unknown error'))
       }
-      reader.onerror = () => {
-        setPhoneStatus('Failed to read image file')
-        setLogoUploading(false)
-      }
-      reader.readAsDataURL(file)
     } catch (err) {
       setPhoneStatus('Failed to upload logo: ' + err.message)
+    } finally {
       setLogoUploading(false)
+      e.target.value = ''
     }
   }
 

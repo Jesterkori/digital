@@ -1,0 +1,30 @@
+# CreditDataWatch
+
+> CreditDataWatch is a credit intelligence platform for GST-registered businesses in India. It helps a business decide whether to give credit to a buyer, keep track of what it is owed, and recover overdue payments.
+
+Based in Bengaluru, Karnataka, India. Contact: support@preflexsol.com. Only organisations with a valid GSTIN can register.
+
+## What it does
+
+- **Credibility index:** look up how reliably a business pays, using its GSTIN, before extending credit.
+- **Invoices:** create and track customer invoices and vendor invoices, with overdue follow-ups.
+- **Purchase orders:** record POs, export a PO as PDF and preview uploaded documents.
+- **Overdue and defaulter reporting:** report payers who don't pay, with GSTIN, ledger and proof of delivery.
+- **Legal assistance:** request legal notices and recovery support for unpaid dues.
+- **Head office and branches:** a company with several state GSTINs (same PAN) can link branches to a head office, which sees combined totals.
+
+## Plans
+
+Base, Royal, Groups and Enterprise. Plans differ in follow-up and legal-assistance limits; see the Offerings page for current details.
+
+## Key pages
+
+- [Home](https://creditdatawatch-web.onrender.com/)
+- [About](https://creditdatawatch-web.onrender.com/about)
+- [Services](https://creditdatawatch-web.onrender.com/services)
+- [Report an overdue payer](https://creditdatawatch-web.onrender.com/services/report-overdue)
+- [Credit management](https://creditdatawatch-web.onrender.com/services/credit-management)
+- [Solutions for B2B](https://creditdatawatch-web.onrender.com/solutions/b2b)
+- [Solutions for MSMEs](https://creditdatawatch-web.onrender.com/solutions/msme)
+- [Membership plans](https://creditdatawatch-web.onrender.com/offerings)
+- [Contact](https://creditdatawatch-web.onrender.com/contact)

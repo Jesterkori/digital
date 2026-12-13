@@ -54,7 +54,13 @@ class UserService:
         
         # Update fields
         if request.company_name:
-            user.company_name = request.company_name
+            new_name = request.company_name.strip()
+            role = str(getattr(user.role, "value", user.role) or "").upper().split(".")[-1]
+            if user.company_id and role == "COMPANY_ADMIN":
+                # The company admin renames the company itself, so the new
+                # name shows everywhere (Super Admin's company list, team).
+                await UserService.rename_company(user.company_id, new_name, db)
+            user.company_name = new_name
         
         if request.email:
             user.email = request.email.lower()
@@ -70,6 +76,16 @@ class UserService:
         logger.info(f"User profile updated: {user_id}")
         
         return user
+
+    @staticmethod
+    async def rename_company(company_id: str, new_name: str, db: AsyncSession) -> None:
+        """Rename a company: the companies row plus the company_name copy
+        kept on each of its users. The caller commits."""
+        from sqlalchemy import update
+        from app.models import Company
+
+        await db.execute(update(Company).where(Company.id == company_id).values(company_name=new_name))
+        await db.execute(update(User).where(User.company_id == company_id).values(company_name=new_name))
 
     @staticmethod
     async def change_phone(user_id: str, new_phone: str, db: AsyncSession) -> User:

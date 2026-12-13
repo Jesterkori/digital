@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { creditReports } from '../services/api/apiClient'
 import { isValidGstin } from '../utils/validation'
 import { useAuth } from '../state/authContext'
+import { messageText } from '../utils/format'
 
 export default function CreditReports() {
   const { canAccessFeature } = useAuth()
@@ -154,7 +155,7 @@ export default function CreditReports() {
               {!allowed && <span className="text-xs text-amber-700">Gated</span>}
             </div>
             {message && (() => {
-              const msgText = typeof message === 'object' ? (message.message || message.detail || JSON.stringify(message)) : String(message);
+              const msgText = messageText(message);
               const isSuccess = msgText.toLowerCase().includes('success');
               return (
                 <div className={`rounded-lg px-3 py-2 text-xs border ${isSuccess ? 'bg-green-50 border-green-200 text-green-700' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>

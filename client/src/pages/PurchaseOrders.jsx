@@ -12,6 +12,7 @@ import { logActivity, ACTIONS } from '../utils/activityLogger'
 import { delegationHeaders } from '../utils/delegation'
 import { FileText, Paperclip } from 'lucide-react'
 import DocumentPreviewModal from '../components/ds/DocumentPreviewModal'
+import { messageText } from '../utils/format'
 
 export default function PurchaseOrders() {
   const { canAccessFeature, user, loadUser } = useAuth()
@@ -926,7 +927,7 @@ export default function PurchaseOrders() {
             </div>
             {statusMessage && (
               <div className={`rounded-lg px-3 py-2 text-xs border ${String(statusMessage).toLowerCase().includes('success') ? 'bg-green-50 border-green-200 text-green-700' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
-                {typeof statusMessage === 'object' ? (statusMessage.message || statusMessage.detail || JSON.stringify(statusMessage)) : String(statusMessage)}
+                {messageText(statusMessage)}
               </div>
             )}
             <form className="space-y-3" onSubmit={handleSubmit}>

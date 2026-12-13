@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { settlements, drive, purchaseOrders, salesInvoices } from '../services/api/apiClient'
 import { useAuth } from '../state/authContext'
+import { messageText } from '../utils/format'
 
 export default function Settlement() {
   const { canAccessFeature } = useAuth()
@@ -245,7 +246,7 @@ export default function Settlement() {
             </div>
             {message && (
               <div className={`rounded-lg px-3 py-2 text-xs border ${String(message).toLowerCase().includes('success') || String(message).toLowerCase().includes('recorded') ? 'bg-green-50 border-green-200 text-green-700' : 'bg-gray-50 border-gray-200 text-gray-700'}`}>
-                {typeof message === 'object' ? (message.message || message.detail || JSON.stringify(message)) : message}
+                {messageText(message)}
               </div>
             )}
             {context && (

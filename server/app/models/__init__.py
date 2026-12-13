@@ -243,8 +243,8 @@ class BusinessProfile(Base):
     bank_ifsc = Column(String(20), nullable=True)
     bank_name = Column(String(255), nullable=True)
     bank_upi_id = Column(String(100), nullable=True)
-    profile_photo_url = Column(String(512), nullable=True)  # Google Drive URL
-    company_logo_url = Column(String(512), nullable=True)   # Google Drive URL
+    profile_photo_url = Column(Text, nullable=True)  # small image as data: URL (or a link)
+    company_logo_url = Column(Text, nullable=True)   # small image as data: URL (or a link)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 

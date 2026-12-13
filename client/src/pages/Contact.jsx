@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { contact as contactApi } from '../services/api/apiClient'
 import { Link } from 'react-router-dom'
+import { messageText } from '../utils/format'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -78,7 +79,7 @@ export default function Contact() {
               <div>
                 <p className="font-semibold">Failed to send message</p>
                 <p className="text-sm">
-                  {typeof error === 'object' ? (error.message || error.detail || JSON.stringify(error)) : String(error)}
+                  {messageText(error)}
                 </p>
               </div>
             </motion.div>

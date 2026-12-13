@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { appointments as appointmentsApi } from '../services/api/apiClient'
 import { useAuth } from '../state/authContext'
+import { messageText } from '../utils/format'
 
 export default function Appointment() {
   const { user } = useAuth()
@@ -107,7 +108,7 @@ export default function Appointment() {
 
           {message && (
             <div className="mb-6 bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded">
-              {typeof message === 'object' ? (message.message || message.detail || JSON.stringify(message)) : String(message)}
+              {messageText(message)}
             </div>
           )}
 

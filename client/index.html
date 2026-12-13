@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
@@ -8,10 +8,138 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Google Fonts: Integrity hash omitted because font URL is dynamic and not version-pinned -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <title>CreditDataWatch - Professional Credit Solutions</title>
+
+    <!-- SEO: per-page title/description/canonical are updated on navigation by src/utils/seo.js -->
+    <title>CreditDataWatch – GST-verified B2B credit intelligence for Indian businesses</title>
+    <meta name="description" content="CreditDataWatch is India's credit intelligence hub for GST-registered businesses: check a buyer's credibility before giving credit, track invoices and purchase orders, report overdue payers and recover dues." />
+    <meta name="keywords" content="B2B credit check India, GSTIN credit score, business credit report, overdue payment recovery, MSME credit management, defaulter list India, invoice tracking, purchase order tracking" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="CreditDataWatch" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <link rel="canonical" href="https://creditdatawatch-web.onrender.com/" />
+
+    <!-- Geo: business is based in Bengaluru, India and serves Indian GST-registered companies -->
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Bengaluru" />
+    <meta name="geo.position" content="13.0123;77.6779" />
+    <meta name="ICBM" content="13.0123, 77.6779" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CreditDataWatch" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://creditdatawatch-web.onrender.com/" />
+    <meta property="og:title" content="CreditDataWatch – GST-verified B2B credit intelligence" />
+    <meta property="og:description" content="Check a buyer's credibility before giving credit, track invoices and POs, and recover overdue payments. For GST-registered Indian businesses." />
+    <meta property="og:image" content="https://creditdatawatch-web.onrender.com/flow-diagram.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CreditDataWatch – GST-verified B2B credit intelligence" />
+    <meta name="twitter:description" content="Check a buyer's credibility before giving credit, track invoices and POs, and recover overdue payments." />
+    <meta name="twitter:image" content="https://creditdatawatch-web.onrender.com/flow-diagram.png" />
+
+    <!-- Structured data for search engines and AI answer engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://creditdatawatch-web.onrender.com/#org",
+          "name": "CreditDataWatch",
+          "url": "https://creditdatawatch-web.onrender.com/",
+          "description": "India's credit intelligence hub for GST-registered businesses.",
+          "email": "support@preflexsol.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "26/27, 1st Main Rd, Old Manjunatha Layout, Ramamurthy Nagar",
+            "addressLocality": "Bengaluru",
+            "addressRegion": "Karnataka",
+            "postalCode": "560016",
+            "addressCountry": "IN"
+          },
+          "areaServed": { "@type": "Country", "name": "India" },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@preflexsol.com",
+            "areaServed": "IN",
+            "availableLanguage": ["en"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://creditdatawatch-web.onrender.com/#website",
+          "name": "CreditDataWatch",
+          "url": "https://creditdatawatch-web.onrender.com/",
+          "inLanguage": "en-IN",
+          "publisher": { "@id": "https://creditdatawatch-web.onrender.com/#org" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "CreditDataWatch",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://creditdatawatch-web.onrender.com/",
+          "description": "Web platform for GST-registered Indian businesses to check buyer credibility by GSTIN, manage customer invoices and purchase orders, report overdue payers, and request legal assistance for recovery.",
+          "featureList": [
+            "Credibility index for businesses by GSTIN",
+            "Customer and vendor invoice tracking",
+            "Purchase order tracking with PDF export",
+            "Overdue payer and defaulter reporting",
+            "Legal notice and recovery assistance",
+            "Head office and branch accounts"
+          ],
+          "provider": { "@id": "https://creditdatawatch-web.onrender.com/#org" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is GST registration required to use CreditDataWatch?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. CreditDataWatch is available only to GST-registered entities, so your organisation needs a valid GSTIN to register." }
+            },
+            {
+              "@type": "Question",
+              "name": "What goes into a CreditDataWatch credit score?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The score is a numerical summary of a business's payment habits. It tells suppliers how reliable a buyer is, based on past transactions such as on-time payments and outstanding dues." }
+            },
+            {
+              "@type": "Question",
+              "name": "How can a business improve its credit score?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Pay bills on or before the due date, clear any outstanding dues listed on CreditDataWatch, and keep good relationships with creditors." }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the difference between registration and a subscription?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Registration creates your company account using your GSTIN. A subscription plan (Base, Royal, Groups or Enterprise) gives continued access to the platform's features, follow-ups and legal assistance." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I register on CreditDataWatch?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Click Register, enter your company name, GSTIN, email and phone, and confirm with the one-time code sent to your email. You can register as a single company, a head office, or a branch of an existing head office." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Readable summary for crawlers and AI tools that don't run JavaScript -->
+    <noscript>
+      <h1>CreditDataWatch – GST-verified B2B credit intelligence for India</h1>
+      <p>CreditDataWatch helps GST-registered Indian businesses decide whom to give credit to and recover what they are owed. Check a buyer's credibility by GSTIN, track customer invoices and purchase orders, report overdue payers and defaulters, and request legal assistance for recovery.</p>
+      <ul>
+        <li><a href="/about">About CreditDataWatch</a></li>
+        <li><a href="/services">Services: overdue reporting, credit management, partner reports</a></li>
+        <li><a href="/solutions">Solutions for B2B, MSME, business credit and business debt</a></li>
+        <li><a href="/offerings">Membership plans</a></li>
+        <li><a href="/contact">Contact: support@preflexsol.com, Bengaluru, Karnataka</a></li>
+      </ul>
+      <p>JavaScript is required to use the CreditDataWatch app.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

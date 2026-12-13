@@ -1,6 +1,16 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
+// Gold top border on hover or keyboard focus (focus bubbles up from the
+// card's link), for every plan except the featured one.
+function highlightCard(e, plan) {
+    if (!plan.featured) e.currentTarget.style.borderTop = '3px solid #F59E0B'
+}
+
+function unhighlightCard(e, plan) {
+    if (!plan.featured) e.currentTarget.style.borderTop = '0px solid transparent'
+}
+
 export default function PricingTable({ content }) {
     // content = { plans: [ { name, price, features: [] } ] }
     const plans = content?.plans || []
@@ -20,16 +30,10 @@ export default function PricingTable({ content }) {
                             boxShadow: '0 8px 32px rgba(30,58,138,0.10)',
                             borderTop: plan.featured ? 'none' : '0px solid transparent',
                         }}
-                        onMouseOver={(e) => {
-                            if (!plan.featured) {
-                                e.currentTarget.style.borderTop = '3px solid #F59E0B'
-                            }
-                        }}
-                        onMouseOut={(e) => {
-                            if (!plan.featured) {
-                                e.currentTarget.style.borderTop = '0px solid transparent'
-                            }
-                        }}
+                        onMouseOver={(e) => highlightCard(e, plan)}
+                        onFocus={(e) => highlightCard(e, plan)}
+                        onMouseOut={(e) => unhighlightCard(e, plan)}
+                        onBlur={(e) => unhighlightCard(e, plan)}
                     >
                         {plan.featured && (
                             <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#F59E0B] text-[#0F172A] text-sm font-bold">

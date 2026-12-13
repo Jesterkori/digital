@@ -1,3 +1,15 @@
+const DATA_PRIVACY = [
+  { term: 'Scope', text: "Governs personal and business data handled through CreditDataWatch's website, services and integrations." },
+  { term: 'Data collected', text: 'Contact details, GSTIN, accounting, defaulter and device data, limited to what each service needs.' },
+  { term: 'Purpose', text: 'Data is used for verification, credit monitoring, reporting, payment follow-ups and service improvement.' },
+  { term: 'Consent', text: 'Clear, purpose-specific consent is obtained where required, with an easy way to withdraw it.' },
+  { term: 'Accuracy and disputes', text: 'Defaulter information is verified before reporting, and affected parties can request correction or raise disputes.' },
+  { term: 'Access and security', text: 'Role-based access, encryption, audit logs and regular reviews protect data.' },
+  { term: 'Sharing', text: 'Data is not sold, and is shared only with authorised members, service providers or authorities under defined safeguards.' },
+  { term: 'Retention', text: 'Data is kept only as long as needed or legally required, then securely deleted.' },
+  { term: 'Rights and breaches', text: 'Access, correction, erasure and grievance requests are handled promptly, and breaches are reported as law requires.' },
+]
+
 export default function Privacy() {
   return (
     <section className="section-padding bg-gray-50">
@@ -7,6 +19,18 @@ export default function Privacy() {
             <h1 className="text-3xl font-heading font-bold text-gray-900 mb-2">Privacy Policy</h1>
             <p className="text-sm text-gray-500">Last Updated: January 4, 2026</p>
           </div>
+
+          <section aria-labelledby="data-privacy-heading" className="rounded-xl border border-blue-100 bg-blue-50/60 p-5">
+            <h2 id="data-privacy-heading" className="text-xl font-heading font-bold text-gray-900 mb-3">Data Privacy</h2>
+            <dl className="space-y-3 text-gray-700 leading-relaxed">
+              {DATA_PRIVACY.map(({ term, text }) => (
+                <div key={term}>
+                  <dt className="inline font-semibold text-gray-900">{term}: </dt>
+                  <dd className="inline">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
           <div className="space-y-4">
             <div className="whitespace-pre-wrap text-gray-700 leading-relaxed">

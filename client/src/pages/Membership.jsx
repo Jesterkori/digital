@@ -25,6 +25,16 @@ const PLAN_DISPLAY_META = {
   }, 
 } 
 
+// Blue border on hover or keyboard focus (focus bubbles up from the card's
+// button), for every plan except the popular one.
+function highlightPlan(e, plan) {
+  if (!plan.popular) e.currentTarget.style.borderColor = '#1E3A8A'
+}
+
+function unhighlightPlan(e, plan) {
+  if (!plan.popular) e.currentTarget.style.borderColor = 'transparent'
+}
+
 export default function Membership() { 
   const { subscription, loading, user, loadUser } = useAuth() 
   const [step, setStep] = useState('current') 
@@ -266,16 +276,10 @@ export default function Membership() {
                   style={{
                     borderColor: plan.popular ? '#1E3A8A' : 'transparent'
                   }}
-                  onMouseOver={(e) => {
-                    if (!plan.popular) {
-                      e.currentTarget.style.borderColor = '#1E3A8A';
-                    }
-                  }}
-                  onMouseOut={(e) => {
-                    if (!plan.popular) {
-                      e.currentTarget.style.borderColor = 'transparent';
-                    }
-                  }}
+                  onMouseOver={(e) => highlightPlan(e, plan)}
+                  onFocus={(e) => highlightPlan(e, plan)}
+                  onMouseOut={(e) => unhighlightPlan(e, plan)}
+                  onBlur={(e) => unhighlightPlan(e, plan)}
                 > 
                   {plan.popular && ( 
                     <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#1E3A8A] text-white text-[11px] px-3 py-1 rounded-full font-bold whitespace-nowrap"> 

@@ -207,15 +207,25 @@ async def verify_payment(
         # opened and read directly, instead of having to find it in the
         # scrolling terminal output.
         try:
+            import asyncio
             import traceback
             import datetime
-            with open("last_error.txt", "a", encoding="utf-8") as f:
-                f.write("=" * 80 + "\n")
-                f.write(f"Time: {datetime.datetime.now()}\n")
-                f.write(f"Endpoint: verify_payment (payment_id={payment_id})\n")
-                f.write("-" * 80 + "\n")
-                f.write(traceback.format_exc())
-                f.write("\n\n")
+            # Built here (the traceback is only available in this thread),
+            # then written off the event loop so the server isn't blocked.
+            entry = (
+                "=" * 80 + "\n"
+                + f"Time: {datetime.datetime.now()}\n"
+                + f"Endpoint: verify_payment (payment_id={payment_id})\n"
+                + "-" * 80 + "\n"
+                + traceback.format_exc()
+                + "\n\n"
+            )
+
+            def _append_log():
+                with open("last_error.txt", "a", encoding="utf-8") as f:
+                    f.write(entry)
+
+            await asyncio.to_thread(_append_log)
         except Exception as log_err:
             logger.warning(f"[PAYMENTS] Failed to write last_error.txt debug log: {log_err}")
         raise HTTPException(

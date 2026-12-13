@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { admin } from '../services/api/apiClient';
+import { messageText } from '../utils/format'
 
 export default function AdminSettings() {
   const [paymentWindowDays, setPaymentWindowDays] = useState(50);
@@ -44,7 +45,7 @@ export default function AdminSettings() {
             </button>
             {statusMessage && (
               <p className="text-sm text-gray-600">
-                {typeof statusMessage === 'object' ? (statusMessage.message || statusMessage.detail || JSON.stringify(statusMessage)) : String(statusMessage)}
+                {messageText(statusMessage)}
               </p>
             )}
           </div>

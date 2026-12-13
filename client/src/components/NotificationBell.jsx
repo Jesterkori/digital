@@ -139,22 +139,24 @@ export default function NotificationBell() {
               </div> 
             ) : ( 
               notifications.map(n => {
+                const openNotification = () => {
+                  void markAsRead(n.id)
+                  const link = getLink(n)
+                  if (link.startsWith('http')) {
+                    window.location.href = link
+                  } else {
+                    navigate(link)
+                  }
+                  setOpen(false)
+                }
                 return (
-                  <div 
-                    key={n.id} 
-                    onClick={() => { 
-                      void markAsRead(n.id)
-                      const link = getLink(n)
-                      if (link.startsWith('http')) {
-                        window.location.href = link
-                      } else {
-                        navigate(link)
-                      }
-                      setOpen(false)
-                    }} 
-                    className={`px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 transition-colors duration-200 ${!n.is_read ? 'bg-blue-50 border-l-4 border-l-blue-400' : ''}`} 
-                  > 
-                    <div className="flex items-start gap-2"> 
+                  <button
+                    type="button"
+                    key={n.id}
+                    onClick={openNotification}
+                    className={`block w-full text-left px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 transition-colors duration-200 ${!n.is_read ? 'bg-blue-50 border-l-4 border-l-blue-400' : ''}`}
+                  >
+                    <span className="flex items-start gap-2">
                       <span className="text-lg flex-shrink-0"> 
                         {(n.type || '').includes('po') ? '📋' : 
                          (n.type || '').includes('payment') ? '💳' : 
@@ -162,21 +164,21 @@ export default function NotificationBell() {
                          (n.type || '').includes('user') ? '👤' : 
                          (n.type || '').includes('subscription') ? '🎯' : '🔔'} 
                       </span> 
-                      <div className="flex-1 min-w-0"> 
-                        <p className={`text-sm leading-snug ${!n.is_read ? 'font-semibold text-gray-900' : 'text-gray-700'}`}> 
+                      <span className="block flex-1 min-w-0">
+                        <span className={`block text-sm leading-snug ${!n.is_read ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                           {n.message}
-                        </p> 
-                        {n.created_at && ( 
-                          <p className="text-xs text-gray-400 mt-0.5"> 
+                        </span>
+                        {n.created_at && (
+                          <span className="block text-xs text-gray-400 mt-0.5">
                             {formatDate(n.created_at)}
-                          </p> 
-                        )} 
-                      </div> 
-                      {!n.is_read && ( 
-                        <span className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-1"></span> 
-                      )} 
-                    </div> 
-                  </div> 
+                          </span>
+                        )}
+                      </span>
+                      {!n.is_read && (
+                        <span className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-1"></span>
+                      )}
+                    </span>
+                  </button>
                 )
               })
             )} 

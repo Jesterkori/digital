@@ -182,8 +182,10 @@ async def upload_file(
             stored_name = f"{file_id}.{file_ext}" if file_ext else file_id
             file_path = upload_dir / stored_name
 
-            with open(file_path, "wb") as buffer:
-                buffer.write(await file.read())
+            import asyncio
+            contents = await file.read()
+            # Write off the event loop so a large upload doesn't block the server.
+            await asyncio.to_thread(file_path.write_bytes, contents)
 
             url = f"{settings.BASE_URL}/uploads/drive_fallback/{stored_name}"
             result = {"id": file_id, "webViewLink": url, "webContentLink": url}

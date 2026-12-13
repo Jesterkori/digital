@@ -652,6 +652,42 @@ async def delete_user(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@router.put("/companies/{company_id}")
+async def rename_company(
+    company_id: str,
+    req: UpdateProfileRequest,
+    admin: Annotated[User, Depends(require_master_admin)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    """Rename a company (Super Admin). The dashboard's "Edit name" button
+    calls this; it updates the company and every one of its users."""
+    from app.services import UserService
+
+    new_name = (req.company_name or "").strip()
+    if len(new_name) < 2:
+        raise HTTPException(status_code=422, detail="Company name must be at least 2 characters")
+
+    company = (await db.execute(select(Company).where(Company.id == company_id))).scalar_one_or_none()
+    if not company:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    old_name = company.company_name
+    await UserService.rename_company(company_id, new_name, db)
+    await log_audit(
+        db=db,
+        user=admin,
+        action="COMPANY_RENAMED",
+        entity_type="Company",
+        entity_id=company_id,
+        reason=f"Company renamed from '{old_name}' to '{new_name}'",
+    )
+    await db.commit()
+    return ResponseFormatter.create_success(
+        data={"id": company_id, "company_name": new_name},
+        message=f"Renamed to {new_name}",
+    )
+
+
 @router.delete("/companies/{company_id}")
 async def delete_company(
     company_id: str,
@@ -1456,16 +1492,26 @@ async def toggle_role(
             "message": f"{role_display_name} role {status} successfully"
         }
     except Exception as e:
+        import asyncio
         import traceback
         import datetime
         try:
-            with open("last_error.txt", "a", encoding="utf-8") as f:
-                f.write("=" * 80 + "\n")
-                f.write(f"Time: {datetime.datetime.now()}\n")
-                f.write(f"Endpoint: toggle_role (role_key={role_key})\n")
-                f.write("-" * 80 + "\n")
-                f.write(traceback.format_exc())
-                f.write("\n\n")
+            # Built here (the traceback is only available in this thread),
+            # then written off the event loop so the server isn't blocked.
+            entry = (
+                "=" * 80 + "\n"
+                + f"Time: {datetime.datetime.now()}\n"
+                + f"Endpoint: toggle_role (role_key={role_key})\n"
+                + "-" * 80 + "\n"
+                + traceback.format_exc()
+                + "\n\n"
+            )
+
+            def _append_log():
+                with open("last_error.txt", "a", encoding="utf-8") as f:
+                    f.write(entry)
+
+            await asyncio.to_thread(_append_log)
         except Exception as log_err:
             logger.warning(f"[ADMIN] Failed to write last_error.txt debug log: {log_err}")
         raise HTTPException(status_code=500, detail=f"Failed to toggle role: {str(e)}")

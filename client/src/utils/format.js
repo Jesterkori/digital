@@ -48,3 +48,12 @@ export function formatDateShort(value) {
   if (Number.isNaN(d.getTime())) return '—'
   return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 }
+
+// Turns an API message/error (string, { message } / { detail } object, or
+// nothing) into display text. Safe for null/undefined, unlike the inline
+// `typeof x === 'object' ? x.message : ...` checks (typeof null is 'object').
+export function messageText(value) {
+  if (value === null || value === undefined) return ''
+  if (typeof value === 'object') return value.message || value.detail || JSON.stringify(value)
+  return String(value)
+}

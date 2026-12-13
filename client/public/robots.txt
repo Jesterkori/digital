@@ -1,0 +1,33 @@
+# CreditDataWatch - public pages are open to search engines and AI
+# assistants (ChatGPT, Claude, Perplexity, Gemini, Apple); signed-in app
+# pages (dashboards, accounts, admin) are not. One shared group, so the
+# named AI crawlers follow exactly the same rules as everyone else.
+
+User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /accept-invite
+Disallow: /invoice-dashboard
+Disallow: /invoices
+Disallow: /vendor-invoices
+Disallow: /purchase-orders
+Disallow: /membership
+Disallow: /wallet
+Disallow: /organization
+Disallow: /credit-reports
+Disallow: /settlement
+
+Sitemap: https://creditdatawatch-web.onrender.com/sitemap.xml

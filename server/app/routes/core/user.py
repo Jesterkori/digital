@@ -2,7 +2,8 @@
 User profile, settings, and subscription endpoints.
 """
 from fastapi import APIRouter, Depends, Request, HTTPException, File, UploadFile, Form
-from typing import Annotated
+from typing import Annotated, Optional
+from pydantic import BaseModel
 from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, or_, text
@@ -28,6 +29,21 @@ from app.utils.audit import log_audit
 from .common import *  # noqa: F401,F403 (logger + shared constants)
 
 user_router = APIRouter()
+
+
+class ContactChangeVerifyRequest(BaseModel):
+    """Body for /phone-change/verify-otp and /email-change/verify-otp.
+
+    The Account page sends {new_phone|new_email, otp_code}; the generic
+    OTPVerifyRequest only has a required `otp` field, so every verify
+    failed with "otp: Field required". Older field names are still accepted.
+    """
+    new_phone: Optional[str] = None
+    phone: Optional[str] = None
+    new_email: Optional[str] = None
+    email: Optional[str] = None
+    otp_code: Optional[str] = None
+    otp: Optional[str] = None
 
 @user_router.get("/admin/settings")
 async def get_admin_settings(db: Annotated[AsyncSession, Depends(get_db)]):
@@ -116,12 +132,10 @@ async def send_phone_change_otp(req: PhoneChangeRequest, current_user: Annotated
 
 
 @user_router.post("/phone-change/verify-otp")
-async def verify_phone_change_otp(req: OTPVerifyRequest, current_user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_db)]):
+async def verify_phone_change_otp(req: ContactChangeVerifyRequest, current_user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_db)]):
     """Verify OTP and change phone"""
-    # Use phone from request (could be in phone or new_phone field)
-    # OTPVerifyRequest has 'phone' field
-    new_phone = (req.phone or "").strip()
-    otp_code = (req.otp_code or "").strip()
+    new_phone = (req.new_phone or req.phone or "").strip()
+    otp_code = (req.otp_code or req.otp or "").strip()
     
     if not new_phone:
         from app.exceptions import InvalidPhone
@@ -170,10 +184,10 @@ async def send_email_change_otp(req: EmailChangeRequest, current_user: Annotated
 
 
 @user_router.post("/email-change/verify-otp")
-async def verify_email_change_otp(req: OTPVerifyRequest, current_user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_db)]):
+async def verify_email_change_otp(req: ContactChangeVerifyRequest, current_user: Annotated[User, Depends(get_current_user)], db: Annotated[AsyncSession, Depends(get_db)]):
     """Verify OTP and change email"""
-    new_email = (req.email or "").strip().lower()
-    otp_code = (req.otp_code or "").strip()
+    new_email = (req.new_email or req.email or "").strip().lower()
+    otp_code = (req.otp_code or req.otp or "").strip()
     
     if not new_email or "@" not in new_email:
         from app.exceptions import InvalidEmail

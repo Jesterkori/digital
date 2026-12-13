@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { adminApi } from '../../services/api/apiClient'
+import { messageText } from '../../utils/format'
 
 export default function TeamManagement() {
   const [invitations, setInvitations] = useState([])
@@ -293,7 +294,7 @@ export default function TeamManagement() {
                   ? 'bg-green-50 border border-green-200 text-green-700' 
                   : 'bg-red-50 border border-red-200 text-red-700' 
               }`}> 
-                {typeof message === 'object' ? (message.message || message.detail || JSON.stringify(message)) : String(message)} 
+                {messageText(message)} 
               </div> 
             )}
             <form className="space-y-3" onSubmit={handleSubmit}>

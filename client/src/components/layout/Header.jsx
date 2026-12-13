@@ -187,8 +187,10 @@ export default function Header() {
   const loadProfile = async () => {
     try {
       const response = await api.get('/account/profile')
-      if (response.ok && response.data?.data) {
-        setProfile(response.data.data)
+      // apiRequest already unwraps the backend's { data: ... } envelope
+      const profileData = response.data?.data || response.data
+      if (response.ok && profileData && typeof profileData === 'object') {
+        setProfile(profileData)
       } else {
         // If profile doesn't exist, create an empty profile object
         setProfile(null)

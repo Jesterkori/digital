@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getPOReminderConfig, updatePOReminderConfig } from '../../services/api/apiClient'
 import LoadingSpinner from '../../components/common/LoadingSpinner'
+import { messageText } from '../../utils/format'
 
 function EmailPreviewModal({ isOpen, onClose, subject, body }) {
   if (!isOpen) return null
@@ -218,7 +219,7 @@ export default function POReminderConfig() {
           <div className="mt-8 pt-5 border-t border-gray-200 flex justify-end items-center gap-4">
             {statusMessage && (
               <p className={`text-sm ${String(statusMessage).toLowerCase().includes('success') ? 'text-green-600' : 'text-gray-600'}`}>
-                {typeof statusMessage === 'object' ? (statusMessage.message || statusMessage.detail || JSON.stringify(statusMessage)) : String(statusMessage)}
+                {messageText(statusMessage)}
               </p>
             )}
             <button onClick={handleSaveChanges} className="btn-primary" disabled={isSaving}>

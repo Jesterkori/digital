@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import PropTypes from 'prop-types'
 import { useState } from 'react'
 import { api } from '../../services/api/apiClient'
+import { messageText } from '../../utils/format'
 
 export default function SubscribeModal({ plan, onClose }) {
   const [loading, setLoading] = useState(false)
@@ -108,7 +109,7 @@ export default function SubscribeModal({ plan, onClose }) {
 
                 {error && (
                   <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4 text-sm text-red-700">
-                    {typeof error === 'object' ? (error.message || error.detail || JSON.stringify(error)) : String(error)}
+                    {messageText(error)}
                   </div>
                 )}
 

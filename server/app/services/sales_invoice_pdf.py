@@ -220,7 +220,7 @@ def build_sales_invoice_pdf(invoice: SalesInvoice) -> bytes:
 
     totals_rows.append(["Total", f"{currency} {_fmt_amount(invoice.total)}"])
 
-    if invoice.currency and invoice.currency != "INR" and invoice.exchange_rate and invoice.exchange_rate != 1.0:
+    if invoice.currency and invoice.currency != "INR" and invoice.exchange_rate and abs(invoice.exchange_rate - 1.0) > 1e-9:
         inr_total = invoice.total * invoice.exchange_rate
         totals_rows.append([
             f"Total (INR @ {invoice.exchange_rate:g})",

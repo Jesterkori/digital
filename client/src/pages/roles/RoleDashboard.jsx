@@ -444,13 +444,25 @@ export default function RoleDashboard() {
           {filteredCompanies.map(company => (
             <div
               key={company.id}
-              onClick={() => handleCompanyClick(company)}
+              onClick={(e) => {
+                // Clicks on the card's own buttons/inputs (rename, delete) don't open it
+                if (e.target.closest('button, input, a')) return
+                handleCompanyClick(company)
+              }}
+              // Keyboard users open the company with the name button below; this
+              // only handles Enter/Space if the card itself ever has focus.
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault()
+                  handleCompanyClick(company)
+                }
+              }}
               className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300 cursor-pointer"
             >
               <div className="flex justify-between items-start flex-wrap gap-3">
                 <div className="flex-1">
                   {renamingCompanyId === company.id ? (
-                    <div className="flex items-center gap-2 mb-1" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center gap-2 mb-1">
                       <input
                         autoFocus
                         value={renameValue}
@@ -461,7 +473,11 @@ export default function RoleDashboard() {
                       <button onClick={() => setRenamingCompanyId(null)} className="text-xs font-bold text-gray-600 bg-gray-50 border border-gray-300 rounded-lg px-2 py-1 hover:bg-gray-100">Cancel</button>
                     </div>
                   ) : (
-                    <h3 className="font-bold text-lg text-gray-900 mb-1">{company.company_name}</h3>
+                    <h3 className="font-bold text-lg text-gray-900 mb-1">
+                      <button type="button" onClick={() => handleCompanyClick(company)} className="text-left hover:underline">
+                        {company.company_name}
+                      </button>
+                    </h3>
                   )}
                   <p className="text-sm text-gray-600 mb-2">GSTIN: {company.gstin}</p>
                   <div className="flex gap-4 text-sm text-gray-500 mb-2">
@@ -477,7 +493,7 @@ export default function RoleDashboard() {
                     {company.is_verified ? 'Verified' : 'Unverified'}
                   </span>
                   {isMaster && renamingCompanyId !== company.id && (
-                    <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex gap-2">
                       <button
                         onClick={() => { setRenamingCompanyId(company.id); setRenameValue(company.company_name) }}
                         className="text-xs font-semibold text-blue-700 hover:underline"

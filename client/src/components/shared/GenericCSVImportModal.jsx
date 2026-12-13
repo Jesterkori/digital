@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import PropTypes from 'prop-types'
 import * as XLSX from 'xlsx'
 import ModalShell from './ModalShell'
+import { messageText } from '../../utils/format'
 
 /**
  * Shared upload -> map columns -> confirm -> results flow for bulk
@@ -135,7 +136,7 @@ export default function GenericCSVImportModal({ onClose, onImportComplete, initi
 
     const processedData = rawData
       .map(row => transformRow(row, mapping))
-      .filter(rowFilter)
+      .filter(row => rowFilter(row))
 
     const skippedRows = []
     let successCount = 0
@@ -266,7 +267,7 @@ export default function GenericCSVImportModal({ onClose, onImportComplete, initi
     >
           {error && (
             <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-              {typeof error === 'object' ? (error.message || error.detail || JSON.stringify(error)) : String(error)}
+              {messageText(error)}
             </div>
           )}
 

@@ -2,6 +2,7 @@ import PlanCard from './PlanCard'
 import { useState, useEffect } from 'react'
 import SubscribeModal from './SubscribeModal'
 import { api } from '../../services/api/apiClient'
+import { messageText } from '../../utils/format'
 
 export default function MembershipPlans() {
   const [plans, setPlans] = useState([])
@@ -98,7 +99,7 @@ export default function MembershipPlans() {
     <div className="space-y-4">
       {error && (
         <div className="rounded-lg bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
-          {typeof error === 'object' ? (error.message || error.detail || JSON.stringify(error)) : String(error)} — Using default plans
+          {messageText(error)} — Using default plans
         </div>
       )}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

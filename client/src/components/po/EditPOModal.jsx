@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
 import { isValidGstin } from '../../utils/validation'
+import { messageText } from '../../utils/format'
 
 export default function EditPOModal({ po, onClose, onSave }) {
   const [form, setForm] = useState({
@@ -87,7 +88,7 @@ export default function EditPOModal({ po, onClose, onSave }) {
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
             <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-              {typeof error === 'object' ? (error.message || error.detail || JSON.stringify(error)) : String(error)}
+              {messageText(error)}
             </div>
           )}
 

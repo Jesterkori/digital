@@ -121,10 +121,11 @@ export default function Services() {
             {/* Card 1 */}
             <div className="bg-white rounded-xl p-4 border border-gray-200">
               <h3 style={{ fontSize: '18px', fontWeight: 500, color: '#1a3c6e' }} className="font-bold mb-3">
-                Expose Corporate Defaulters
+                Report Non-Compliant Entities
               </h3>
               <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#333' }} className="leading-relaxed">
-                For registered CreditDataWatch members, reporting a business defaulter is quick and easy. When you report a defaulter, you not only open the door to recovering your dues via the CreditDataWatch settlement portal, but you also shield other MSMEs from dealing with chronic non-payers. Because the Credit Information Report and Defaulters List are accessible to all our members.              </p>
+                Registered members can report delinquent business accounts to facilitate expedited dues recovery via our dedicated dispute resolution portal. By reporting non-compliant entities, members contribute to a shared credit-risk registry that equips fellow MSMEs with vital commercial intelligence.
+              </p>
             </div>
 
             {/* Card 2 */}
@@ -194,6 +195,7 @@ export default function Services() {
               { icon: '📊', title: 'Frictionless Reporting', desc: 'Seamlessly flag defaulting businesses once a deadline lapses, supported by documentation.' },
               { icon: '📉', title: 'Credit Impact', desc: 'Deter chronic non-payment by lowering the defaulting party\'s credibility rating.' },
               { icon: '⚖️', title: 'Legal Support', desc: 'Access options for formal legal notices and professional legal assistance through qualified lawyers.' },
+              { icon: '📄', title: 'Invoice PDF', desc: 'CreditDataWatch turns your entered invoice data into a downloadable PDF for follow-up communication.' },
             ]} />
 
             {/* Why Choose Our Credit Management System? */}
@@ -223,7 +225,7 @@ export default function Services() {
             <div className="mb-8">
               <h3 style={{ fontSize: '18px', fontWeight: 500, color: '#1a3c6e' }}>Utilize Collective Credit Intelligence</h3>
               <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#333' }} className="text-lg mb-4 max-w-3xl leading-relaxed">
-                Access the Collaborative Overdue Registry to identify high-risk payment defaulters. Missing a name? Email <a href="mailto:support@preflexsol.com" className="text-blue-600 underline">support@preflexsol.com</a> with the vendor's GSTN, and our team will assist. Use this collective data to streamline your due diligence and safeguard your business against credit risks. To maintain the highest standards, our dedicated specialists manually review and validate every report. This ensures you receive only the most trustworthy insights into payment habits, historical disputes, and resolution trends throughout the country.
+                Access the Collaborative Overdue Registry to identify high-risk payment defaulters. Missing a name? Contact our support team with the vendor's GSTN, and our team will assist. Use this collective data to streamline your due diligence and safeguard your business against credit risks. To maintain the highest standards, our dedicated specialists manually review and validate every report. This ensures you receive only the most trustworthy insights into payment habits, historical disputes, and resolution trends throughout the country.
               </p>
             </div>
 

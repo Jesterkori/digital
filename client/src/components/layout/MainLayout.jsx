@@ -3,14 +3,12 @@ import Header from './Header'
 import Footer from './Footer'
 import ChatAssistant from '../common/ChatAssistant'
 import MobileBottomNav from '../ui/MobileBottomNav'
-import CTASection from '../home/CTASection'
 import DelegationBanner from '../admin-access/DelegationBanner'
 import { usePageMeta } from '../../utils/seo'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
   usePageMeta(pathname)
-  const hideCTA = pathname.startsWith('/auth')
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 pb-16 md:pb-0">
@@ -19,7 +17,6 @@ export default function MainLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      {!hideCTA && <CTASection />}
       <Footer />
       <ChatAssistant />
       <MobileBottomNav />

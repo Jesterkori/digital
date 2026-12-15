@@ -47,11 +47,11 @@ export default function ReportOverdue() {
       <div className="container-custom max-w-5xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-12">
 
-          {/* Section 1: Expose Corporate Defaulters */}
+          {/* Section 1: Report Non-Compliant Entities */}
           <div className="card space-y-4">
-            <h2 className="text-2xl font-heading font-bold text-primary-700">1. Expose Corporate Defaulters</h2>
+            <h2 className="text-2xl font-heading font-bold text-primary-700">1. Report Non-Compliant Entities</h2>
             <p className="text-gray-700 leading-relaxed">
-              For registered CreditDataWatch members, reporting a business defaulter is quick and easy. When you report a defaulter, you not only open the door to recovering your dues via the CreditDataWatch settlement portal, but you also shield other MSMEs from dealing with chronic non-payers. Because the Credit Information Report and Defaulters List are accessible to all our members.
+              Registered members can report delinquent business accounts to facilitate expedited dues recovery via our dedicated dispute resolution portal. By reporting non-compliant entities, members contribute to a shared credit-risk registry that equips fellow MSMEs with vital commercial intelligence.
             </p>
           </div>
 

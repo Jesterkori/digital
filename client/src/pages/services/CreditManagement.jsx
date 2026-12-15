@@ -71,6 +71,7 @@ export default function CreditManagement() {
                 'Frictionless Reporting: Seamlessly flag defaulting businesses once a deadline lapses, supported by documentation.',
                 'Credit Impact: Deter chronic non-payment by lowering the defaulting party\'s credibility rating.',             
                 'Legal Support: Access options for formal legal notices and professional legal assistance through qualified lawyers.',
+                'Invoice PDF: CreditDataWatch turns your entered invoice data into a downloadable PDF for follow-up communication.',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <span className="mt-1 h-2 w-2 rounded-full bg-primary-600 flex-shrink-0" />

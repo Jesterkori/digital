@@ -33,7 +33,7 @@ export default function PartnersReport() {
           <div className="card space-y-4">
             <h2 className="text-2xl font-heading font-bold text-primary-700">Intro paragraph</h2>
             <p className="text-gray-700 leading-relaxed">
-              Access the Collaborative Overdue Registry to identify high-risk payment defaulters. Missing a name? Email support@preflexsol.com with the vendor's GSTN, and our team will assist. Use this collective data to streamline your due diligence and safeguard your business against credit risks.
+              Access the Collaborative Overdue Registry to identify high-risk payment defaulters. Missing a name? Contact our support team with the vendor's GSTN, and our team will assist. Use this collective data to streamline your due diligence and safeguard your business against credit risks.
             </p>
             <p className="text-gray-700 leading-relaxed">
               To maintain the highest standards, our dedicated specialists manually review and validate every report. This ensures you receive only the most trustworthy insights into payment habits, historical disputes, and resolution trends throughout the country.
